@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Pour Toi Mon Amour 💝</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .title-font {
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .heart {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.6s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-yes {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+        }
+        
+        .btn-no {
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+        
+        .love-letter {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+    
+    <!-- Question Screen -->
+    <div id="questionScreen" class="text-center relative z-10">
+        <div class="bounce-in">
+            <h1 class="text-5xl md:text-7xl text-white title-font mb-8 heart">
+                💖 Question Importante 💖
+            </h1>
+            
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl max-w-2xl mx-auto">
+                <p class="text-2xl md:text-4xl font-semibold text-gray-800 mb-12">
+                    Veux-tu être ma Valentine ? 🌹
+                </p>
+                
+                <div class="relative h-32">
+                    <button 
+                        id="btnYes" 
+                        class="btn-yes bg-gradient-to-r from-pink-500 to-red-500 text-white px-12 py-4 rounded-full text-xl md:text-2xl font-bold hover:from-pink-600 hover:to-red-600 shadow-lg"
+                    >
+                        OUI ! 💕
+                    </button>
+                    
+                    <button 
+                        id="btnNo" 
+                        class="btn-no bg-gray-400 text-white px-8 py-3 rounded-full text-lg md:text-xl font-semibold"
+                    >
+                        Non...
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="letterScreen" class="hidden relative z-10">
+        <div class="love-letter rounded-3xl p-8 md:p-12 max-w-3xl mx-auto fade-in">
+            <h2 class="text-4xl md:text-5xl title-font text-center text-pink-600 mb-8">
+                💌 Pour Toi, Mon Amour 💌
+            </h2>
+            
+            <div class="text-gray-800 space-y-6 text-lg md:text-xl leading-relaxed">
+                <p class="text-center font-semibold text-2xl text-pink-500">
+                    Ma Chérie,
+                </p>
+                
+                <p>
+                    Chaque jour passé à tes côtés est un cadeau précieux. Tu illumines ma vie de mille feux et ton sourire est la plus belle chose que je connaisse. 🌟
+                </p>
+                
+                <p>
+                    Tu es ma raison de me réveiller avec le sourire, mon inspiration quotidienne, et la personne avec qui je veux partager tous mes moments, les grands comme les petits. 💫
+                </p>
+                
+                <p>
+                    Ton rire est ma mélodie préférée, tes yeux sont mon refuge, et ton amour est mon plus beau trésor. Je ne pourrais imaginer ma vie sans toi. 🌹
+                </p>
+                
+                <p>
+                    Merci d'être toi, merci d'être à mes côtés, et merci de m'aimer comme tu le fais. Tu es tout pour moi et je t'aime plus que les mots ne pourront jamais l'exprimer. ❤️
+                </p>
+                
+                <p class="text-center font-semibold text-2xl text-pink-500 mt-8">
+                    Je t'aime infiniment,
+                </p>
+                
+                <p class="text-center text-3xl title-font text-pink-600">
+                    Ton Amour 💝
+                </p>
+                
+                <div class="text-center mt-8">
+                    <p class="text-6xl">💕 💖 💗 💓 💞</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Éléments
+        const questionScreen = document.getElementById('questionScreen');
+        const letterScreen = document.getElementById('letterScreen');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        
+        // Position initiale du bouton Non
+        let noButtonX = 0;
+        let noButtonY = 0;
+        
+        // Positionner le bouton Non initialement
+        function initNoButton() {
+            const container = btnNo.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            noButtonX = containerRect.width / 2 + 150;
+            noButtonY = 0;
+            btnNo.style.left = noButtonX + 'px';
+            btnNo.style.top = noButtonY + 'px';
+        }
+        
+        initNoButton();
+        
+        // Fonction pour déplacer le bouton Non
+        function moveNoButton(e) {
+            const btnRect = btnNo.getBoundingClientRect();
+            const container = btnNo.parentElement;
+            const containerRect = container.getBoundingClientRect();
+            
+            // Calculer la distance entre la souris et le bouton
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - btnCenterX, 2) + 
+                Math.pow(e.clientY - btnCenterY, 2)
+            );
+            
+            // Si la souris est trop proche, déplacer le bouton
+            if (distance < 100) {
+                const angle = Math.random() * Math.PI * 2;
+                const moveDistance = 100 + Math.random() * 100;
+                
+                noButtonX = Math.max(0, Math.min(containerRect.width - btnRect.width, 
+                    noButtonX + Math.cos(angle) * moveDistance));
+                noButtonY = Math.max(-50, Math.min(50, 
+                    noButtonY + Math.sin(angle) * moveDistance));
+                
+                btnNo.style.left = noButtonX + 'px';
+                btnNo.style.top = noButtonY + 'px';
+            }
+        }
+        
+        // Événements
+        document.addEventListener('mousemove', moveNoButton);
+        
+        btnYes.addEventListener('click', () => {
+            questionScreen.classList.add('hidden');
+            letterScreen.classList.remove('hidden');
+            createConfetti();
+        });
+        
+        // Créer des cœurs flottants
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '❤️', '💘'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 500);
+        }
+        
+        // Créer des confettis quand elle clique sur Oui
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ff1493', '#ff69b4', '#ff85c1', '#ffc0cb'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                    confetti.style.zIndex = '1000';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    const duration = 3000 + Math.random() * 2000;
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 10}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+                    
+                    animation.onfinish = () => confetti.remove();
+                }, i * 30);
+            }
+        }
+        
+        // Initialiser les cœurs flottants
+        createFloatingHearts();
+        
+        // Redimensionnement
+        window.addEventListener('resize', initNoButton);
+    </script>
+</body>
+</html>
