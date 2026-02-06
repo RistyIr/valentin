@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Le Voyage Étoilé ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .title-font {
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Background étoilé animé */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Page d'accueil */
+        .welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+        
+        .start-btn {
+            position: relative;
+            padding: 20px 60px;
+            font-size: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid #d4af37;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* Écran de navigation des étoiles */
+        .journey-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .constellation {
+            position: relative;
+            width: 90vw;
+            height: 90vh;
+            max-width: 1200px;
+        }
+        
+        .collectible-star {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .collectible-star svg {
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        .collectible-star:not(.collected):hover {
+            transform: scale(1.3) rotate(15deg);
+        }
+        
+        .collectible-star.collected {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        /* Modal de révélation */
+        .reveal-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid #d4af37;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            z-index: 1000;
+            transition: transform 0.5s ease;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+        
+        .reveal-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* Écran final */
+        .final-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .final-content {
+            max-width: 800px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(10, 10, 10, 0.9) 100%);
+            border: 3px solid #d4af37;
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4);
+            animation: finalReveal 1s ease-out;
+        }
+        
+        @keyframes finalReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #d4af37;
+            border-radius: 20px;
+            padding: 10px 30px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .collected-stars {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .star-icon {
+            font-size: 24px;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+        
+        .star-icon.collected {
+            opacity: 1;
+            animation: starCollect 0.5s ease;
+        }
+        
+        @keyframes starCollect {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .close-btn {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 10px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .close-btn:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+        
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: shoot 3s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-300px, 300px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background étoilé -->
+    <div class="stars-bg" id="starsContainer"></div>
+    
+    <!-- Barre de progression -->
+    <div class="progress-bar" id="progressBar" style="display: none;">
+        <div class="collected-stars">
+            <span class="title-font text-sm text-gold-400" style="color: #d4af37;">Étoiles collectées:</span>
+            <div id="starIcons" class="flex gap-2"></div>
+        </div>
+    </div>
+    
+    <!-- Page d'accueil -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="text-center fade-in">
+            <h1 class="title-font text-6xl md:text-8xl mb-8 glow-text" style="color: #d4af37;">
+                Le Voyage Étoilé
+            </h1>
+            <p class="text-2xl md:text-3xl mb-12 text-gray-300">
+                Un voyage à travers les étoiles t'attend...
+            </p>
+            <button class="start-btn title-font" onclick="startJourney()">
+                Commencer le Voyage
+            </button>
+        </div>
+    </div>
+    
+    <!-- Écran de navigation -->
+    <div id="journeyScreen" class="journey-screen" style="display: none;">
+        <div class="constellation" id="constellation">
+            <h2 class="title-font text-3xl md:text-4xl text-center mb-16 glow-text" style="color: #d4af37;">
+                Collecte les étoiles pour révéler ton destin
+            </h2>
+            <!-- Les étoiles seront générées en JS -->
+        </div>
+    </div>
+    
+    <!-- Modal de révélation -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="reveal-modal" id="revealModal">
+        <h3 class="title-font text-3xl mb-4 text-center glow-text" style="color: #d4af37;" id="modalTitle"></h3>
+        <p class="text-xl leading-relaxed text-center" id="modalContent"></p>
+        <div class="text-center">
+            <button class="close-btn title-font" onclick="closeModal()">Continuer</button>
+        </div>
+    </div>
+    
+    <!-- Écran final -->
+    <div id="finalScreen" class="final-screen" style="display: none;">
+        <div class="final-content">
+            <h2 class="title-font text-5xl md:text-6xl text-center mb-8 glow-text" style="color: #d4af37;">
+                ✨ La Constellation est Complète ✨
+            </h2>
+            
+            <div class="text-xl md:text-2xl leading-relaxed space-y-6 text-gray-200">
+                <p class="text-center title-font text-3xl mb-8" style="color: #d4af37;">
+                    Ma Chérie,
+                </p>
+                
+                <p>
+                    Comme les étoiles que tu viens de collecter, chaque moment passé avec toi illumine ma vie d'une lumière unique et précieuse. Tu es ma constellation personnelle, celle qui guide mes pas et réchauffe mon cœur.
+                </p>
+                
+                <p>
+                    Dans l'immensité de l'univers, parmi des milliards d'étoiles, c'est toi que j'ai trouvée. Et cette découverte est le plus beau voyage que j'aie jamais entrepris. Tu es mon étoile polaire, mon point de repère, ma destination.
+                </p>
+                
+                <p>
+                    Chaque étoile que tu as collectée représente une raison pour laquelle je t'aime, mais sache qu'il existe des galaxies entières de raisons que les mots ne pourront jamais exprimer.
+                </p>
+                
+                <p>
+                    Tu es la lumière dans mon obscurité, l'éclat dans mes nuits, et la brillance de tous mes jours. Avec toi, chaque instant devient magique, chaque jour devient une aventure céleste.
+                </p>
+                
+                <p class="text-center title-font text-3xl mt-12" style="color: #d4af37;">
+                    Je t'aime au-delà des étoiles,
+                </p>
+                
+                <p class="text-center text-4xl title-font mt-4 glow-text" style="color: #d4af37;">
+                    Ton Amour Éternel 💫
+                </p>
+                
+                <div class="text-center mt-12 text-6xl">
+                    ✨ 🌟 ⭐ 💫 ⭐ 🌟 ✨
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Messages pour chaque étoile
+        const starMessages = [
+            {
+                title: "Première Étoile : Ton Sourire",
+                content: "Ton sourire illumine mes journées comme la première étoile illumine le crépuscule. C'est la plus belle chose que mes yeux aient jamais contemplée."
+            },
+            {
+                title: "Deuxième Étoile : Ta Beauté",
+                content: "Ta beauté transcende le visible. Elle rayonne de l'intérieur, pure et éclatante, comme une étoile qui brille de sa propre lumière."
+            },
+            {
+                title: "Troisième Étoile : Ton Intelligence",
+                content: "Ton esprit brille avec l'éclat de mille soleils. Chaque conversation avec toi est un voyage fascinant à travers des univers de pensées."
+            },
+            {
+                title: "Quatrième Étoile : Ta Gentillesse",
+                content: "Ton cœur est une constellation de bonté. Ta gentillesse touche tous ceux qui croisent ton chemin, comme la lumière des étoiles touche la terre."
+            },
+            {
+                title: "Cinquième Étoile : Notre Amour",
+                content: "Notre amour est comme une supernova - puissant, éblouissant, et capable de créer de nouveaux univers. C'est la force la plus belle de l'univers."
+            }
+        ];
+        
+        let collectedStars = 0;
+        const totalStars = 5;
+        
+        // Créer le background étoilé
+        function createStarBackground() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+        
+        // Créer des étoiles filantes
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 50 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+            
+            setTimeout(() => star.remove(), 3000);
+        }
+        
+        setInterval(createShootingStar, 3000);
+        
+        // Commencer le voyage
+        function startJourney() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('journeyScreen').style.display = 'flex';
+            document.getElementById('progressBar').style.display = 'block';
+            createConstellation();
+            updateProgressBar();
+        }
+        
+        // Créer la constellation
+        function createConstellation() {
+            const constellation = document.getElementById('constellation');
+            const colors = ['#FFD700', '#FFA500', '#FF69B4', '#DDA0DD', '#87CEEB'];
+            
+            // Positions pour les 5 étoiles (disposées en constellation)
+            const positions = [
+                { left: '20%', top: '30%' },
+                { left: '50%', top: '20%' },
+                { left: '80%', top: '35%' },
+                { left: '35%', top: '60%' },
+                { left: '65%', top: '65%' }
+            ];
+            
+            positions.forEach((pos, index) => {
+                const starDiv = document.createElement('div');
+                starDiv.className = 'collectible-star';
+                starDiv.style.left = pos.left;
+                starDiv.style.top = pos.top;
+                starDiv.style.color = colors[index];
+                starDiv.innerHTML = `
+                    <svg width="80" height="80" viewBox="0 0 51 48">
+                        <path d="M25.5 0L31.5 17.5L49.5 17.5L35 28L40.5 45.5L25.5 35L10.5 45.5L16 28L1.5 17.5L19.5 17.5L25.5 0Z" fill="currentColor"/>
+                    </svg>
+                `;
+                starDiv.onclick = () => collectStar(index, starDiv);
+                constellation.appendChild(starDiv);
+            });
+        }
+        
+        // Collecter une étoile
+        function collectStar(index, element) {
+            if (element.classList.contains('collected')) return;
+            
+            element.classList.add('collected');
+            collectedStars++;
+            
+            // Afficher le modal avec le message
+            showModal(starMessages[index]);
+            
+            // Mettre à jour la barre de progression
+            updateProgressBar();
+            
+            // Si toutes les étoiles sont collectées
+            if (collectedStars === totalStars) {
+                setTimeout(() => {
+                    showFinalScreen();
+                }, 1000);
+            }
+        }
+        
+        // Afficher le modal
+        function showModal(message) {
+            document.getElementById('modalTitle').textContent = message.title;
+            document.getElementById('modalContent').textContent = message.content;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('revealModal').classList.add('active');
+        }
+        
+        // Fermer le modal
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('revealModal').classList.remove('active');
+        }
+        
+        // Mettre à jour la barre de progression
+        function updateProgressBar() {
+            const starIcons = document.getElementById('starIcons');
+            starIcons.innerHTML = '';
+            
+            for (let i = 0; i < totalStars; i++) {
+                const icon = document.createElement('span');
+                icon.className = 'star-icon';
+                icon.textContent = '⭐';
+                if (i < collectedStars) {
+                    icon.classList.add('collected');
+                }
+                starIcons.appendChild(icon);
+            }
+        }
+        
+        // Afficher l'écran final
+        function showFinalScreen() {
+            document.getElementById('journeyScreen').style.display = 'none';
+            document.getElementById('progressBar').style.display = 'none';
+            document.getElementById('finalScreen').style.display = 'flex';
+            createFinalConfetti();
+        }
+        
+        // Confettis finaux
+        function createFinalConfetti() {
+            const colors = ['#FFD700', '#FFA500', '#FF69B4', '#DDA0DD', '#87CEEB'];
+            
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '8px';
+                    confetti.style.height = '8px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.zIndex = '10000';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 10}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: 3000 + Math.random() * 2000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+                    
+                    animation.onfinish = () => confetti.remove();
+                }, i * 20);
+            }
+        }
+        
+        // Initialiser
+        createStarBackground();
+    </script>
+</body>
+</html>
